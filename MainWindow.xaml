@@ -1,0 +1,519 @@
+<Window x:Class="HardwareMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:HardwareMonitor"
+        Title="HardwareMonitor副屏" 
+        Icon="icon/HardwareMonitor.ico"
+        Height="1920" Width="515"
+        WindowStyle="None" 
+        AllowsTransparency="True" 
+        Background="Transparent"
+        WindowStartupLocation="Manual"
+        ShowInTaskbar="False"
+        Topmost="False"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <!-- Common Card Style -->
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" BlurRadius="12" Direction="270" ShadowDepth="2" Opacity="0.25"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Metric Title Style -->
+        <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI Semibold, Microsoft YaHei UI"/>
+        </Style>
+
+        <!-- Metric Value Large Style -->
+        <Style x:Key="LargeValueTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI Semibold, Consolas, Microsoft YaHei UI"/>
+        </Style>
+
+        <!-- Secondary Label Style -->
+        <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Secondary Value Style -->
+        <Style x:Key="ValueTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontFamily" Value="Segoe UI Semibold, Consolas, Microsoft YaHei UI"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+        </Style>
+
+        <!-- Custom ProgressBar Templates -->
+        <Style x:Key="CpuProgressStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource ProgressBarBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="TemplateRoot">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="2" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0.5"/>
+                            <Border x:Name="PART_Track" Margin="0.5">
+                                <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="1.5"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GpuProgressStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource ProgressBarBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="TemplateRoot">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="2" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0.5"/>
+                            <Border x:Name="PART_Track" Margin="0.5">
+                                <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="1.5"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RamProgressStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="Background" Value="{DynamicResource ProgressBarBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid x:Name="TemplateRoot">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="2" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0.5"/>
+                            <Border x:Name="PART_Track" Margin="0.5">
+                                <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="1.5"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="local:LightweightLineChart">
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="{DynamicResource AccentColorValue}" BlurRadius="8" ShadowDepth="0" Opacity="0.35"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Main Container: Adds semi-transparent backdrop and right-click ContextMenu -->
+    <Border x:Name="MainBorder" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource WindowBorderBrush}" BorderThickness="1" CornerRadius="8" Margin="0" MouseLeftButtonDown="MainBorder_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="18" Direction="270" ShadowDepth="1" Opacity="0.45"/>
+        </Border.Effect>
+        <Border.ContextMenu>
+            <ContextMenu Background="{DynamicResource CardBackgroundBrush}" Foreground="{DynamicResource PrimaryTextBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
+                <MenuItem Header="设置 (Settings)" Click="ContextMenu_Settings_Click"/>
+                <MenuItem Header="鼠标穿透 (Click-Through)" Click="ContextMenu_ClickThrough_Click" IsCheckable="True" x:Name="MenuClickThrough"/>
+                <Separator Background="{DynamicResource CardBorderBrush}"/>
+                <MenuItem Header="退出程序 (Exit)" Click="ContextMenu_Exit_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Grid Margin="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Small handle / status info at the top -->
+            <Grid Grid.Row="0" Margin="10,6,10,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Width="5" Height="5" CornerRadius="2.5" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,6,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="{DynamicResource AccentColorValue}" BlurRadius="6" ShadowDepth="0" Opacity="0.8"/>
+                        </Border.Effect>
+                    </Border>
+                    <TextBlock x:Name="TxtAppTitle" Text="SYSTEM MONITOR" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="9.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock x:Name="TxtTime" Text="12:00:00" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="10.5" HorizontalAlignment="Right" FontFamily="Consolas" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Main Canvas Container for Cards Layout -->
+            <Canvas x:Name="MainCanvas" Grid.Row="1">
+
+                <!-- CPU CARD -->
+                <Border x:Name="CardCpu" Style="{StaticResource CardBorderStyle}" Width="495" Height="280"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="处理器 (CPU)" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock x:Name="TxtCpuHotspot" Text="Hotspot: 0°C" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                <TextBlock x:Name="TxtCpuTemp" Text="0 °C" Style="{StaticResource LargeValueTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <!-- ProgressBar Usage -->
+                        <ProgressBar x:Name="BarCpuUsage" Grid.Row="1" Style="{StaticResource CpuProgressStyle}" Value="0" Margin="0,5,0,2"/>
+                        <TextBlock x:Name="TxtCpuUsageVal" Grid.Row="2" Text="占用率: 0.0%" Style="{StaticResource LabelTextStyle}" FontSize="10" Margin="0,0,0,4" HorizontalAlignment="Right"/>
+
+                        <!-- Grid Details -->
+                        <Grid x:Name="GridCpuDetails" Grid.Row="3" Margin="0,2,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="PanelCpuFreq" Grid.Column="0" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="主频:" Style="{StaticResource LabelTextStyle}"/>
+                                <TextBlock x:Name="TxtCpuClock" Text="0 MHz" Style="{StaticResource ValueTextStyle}"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelCpuPower" Grid.Column="1" Orientation="Horizontal" Margin="0,2" HorizontalAlignment="Right">
+                                <TextBlock Text="功耗:" Style="{StaticResource LabelTextStyle}"/>
+                                <TextBlock x:Name="TxtCpuPower" Text="0.0 W" Style="{StaticResource ValueTextStyle}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Line Charts Container (Grid with 3 columns) -->
+                        <Grid x:Name="GridCpuCharts" Grid.Row="4" Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="ColCpuTempChart" Width="*"/>
+                                <ColumnDefinition x:Name="ColCpuClockChart" Width="*"/>
+                                <ColumnDefinition x:Name="ColCpuPowerChart" Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Temperature Chart -->
+                            <Grid x:Name="PanelCpuTempChart" Grid.Column="0" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartCpuTemp" MinValue="20" MaxValue="100" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="TEMP" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                            
+                            <!-- Clock Chart -->
+                            <Grid x:Name="PanelCpuClockChart" Grid.Column="1" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartCpuClock" MinValue="0" MaxValue="7000" AutoScale="True" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="CLOCK" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                            
+                            <!-- Power Chart -->
+                            <Grid x:Name="PanelCpuPowerChart" Grid.Column="2" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartCpuPower" MinValue="0" MaxValue="250" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="PWR" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- GPU CARD -->
+                <Border x:Name="CardGpu" Style="{StaticResource CardBorderStyle}" Width="495" Height="280"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="显卡 (GPU)" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock x:Name="TxtGpuHotspot" Text="Hotspot: 0°C" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                <TextBlock x:Name="TxtGpuTemp" Text="0 °C" Style="{StaticResource LargeValueTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <!-- ProgressBar Usage -->
+                        <StackPanel x:Name="PanelGpuBars" Grid.Row="1" Margin="0,5,0,2">
+                            <ProgressBar x:Name="BarGpuUsage" Style="{StaticResource GpuProgressStyle}" Value="0" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtGpuUsageVal" Text="核心占用: 0.0%" Style="{StaticResource LabelTextStyle}" FontSize="10" Margin="0,0,0,4" HorizontalAlignment="Right"/>
+                            <ProgressBar x:Name="BarGpuVramUsage" Style="{StaticResource GpuProgressStyle}" Value="0" Margin="0,0,0,2"/>
+                            <TextBlock x:Name="TxtGpuVramUsagePercentVal" Text="显存占用: 0.0%" Style="{StaticResource LabelTextStyle}" FontSize="10" Margin="0,0,0,2" HorizontalAlignment="Right"/>
+                        </StackPanel>
+
+                        <!-- Grid Details -->
+                        <UniformGrid x:Name="GridGpuDetails" Grid.Row="3" Columns="3" Rows="2" Margin="0,2,0,4">
+                            <StackPanel x:Name="PanelGpuFreq" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="频率:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuClock" Text="0 MHz" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelGpuVramFreq" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="显存频:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuVramClock" Text="0 MHz" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelGpuVoltage" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="电压:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuVoltage" Text="0.00 V" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelGpuFan" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="风扇:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuFan" Text="0 RPM" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelGpuPower" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="功耗:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuPower" Text="0.0 W" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelGpuVramUsage" Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="显存:" Style="{StaticResource LabelTextStyle}" FontSize="11"/>
+                                <TextBlock x:Name="TxtGpuVramVal" Text="0.0/0.0 GB" Style="{StaticResource ValueTextStyle}" FontSize="12"/>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <!-- Line Charts Container (Grid with 3 columns) -->
+                        <Grid x:Name="GridGpuCharts" Grid.Row="4" Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition x:Name="ColGpuTempChart" Width="*"/>
+                                <ColumnDefinition x:Name="ColGpuClockChart" Width="*"/>
+                                <ColumnDefinition x:Name="ColGpuPowerChart" Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- Temperature Chart -->
+                            <Grid x:Name="PanelGpuTempChart" Grid.Column="0" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartGpuTemp" MinValue="20" MaxValue="100" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="TEMP" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                            
+                            <!-- Clock Chart -->
+                            <Grid x:Name="PanelGpuClockChart" Grid.Column="1" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartGpuClock" MinValue="0" MaxValue="3000" AutoScale="True" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="CLOCK" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                            
+                            <!-- Power Chart -->
+                            <Grid x:Name="PanelGpuPowerChart" Grid.Column="2" Margin="2,0">
+                                <local:LightweightLineChart x:Name="ChartGpuPower" MinValue="0" MaxValue="450" StrokeColor="{DynamicResource AccentColorValue}"/>
+                                <TextBlock Text="PWR" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,3,0,0" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" Opacity="0.7"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- RAM CARD -->
+                <Border x:Name="CardRam" Style="{StaticResource CardBorderStyle}" Width="495" Height="150"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="运行内存 (RAM)" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtRamUsageVal" Text="0.0%" Style="{StaticResource LargeValueTextStyle}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <!-- ProgressBar Usage -->
+                        <ProgressBar x:Name="BarRamUsage" Grid.Row="1" Style="{StaticResource RamProgressStyle}" Value="0" Margin="0,5,0,4"/>
+
+                        <!-- Grid Details -->
+                        <UniformGrid Grid.Row="2" Columns="2" Rows="1" Margin="0,2,0,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="已用 / 总共:" Style="{StaticResource LabelTextStyle}"/>
+                                <TextBlock x:Name="TxtRamUsedTotal" Text="0.0/0.0 GB" Style="{StaticResource ValueTextStyle}"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelRamTemp" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="内存温度:" Style="{StaticResource LabelTextStyle}"/>
+                                <TextBlock x:Name="TxtRamTemp" Text="0.0 °C" Style="{StaticResource ValueTextStyle}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+
+                <!-- FAN CARD -->
+                <Border x:Name="CardFan" Style="{StaticResource CardBorderStyle}" Width="495" Height="Auto" MinHeight="90"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="风扇状态 (Fans)" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <!-- Consolidated Fans Display -->
+                        <WrapPanel x:Name="PanelAllFans" Grid.Row="1" Margin="0,8,0,0">
+                            <TextBlock x:Name="TxtAllFans" Text="检测中..." Style="{StaticResource LabelTextStyle}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+
+                <!-- TOTAL POWER CARD -->
+                <Border x:Name="CardPower" Style="{StaticResource CardBorderStyle}" Width="495" Height="220"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="整机估计功耗" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtTotalPowerVal" Text="0.0 W" Style="{StaticResource LargeValueTextStyle}" HorizontalAlignment="Right" Foreground="{DynamicResource AccentBrush}"/>
+                        </Grid>
+                        <!-- Detail Grid -->
+                        <UniformGrid Grid.Row="1" Columns="3" Rows="1" Margin="0,8,0,8">
+                            <StackPanel x:Name="PanelPowerCpu">
+                                <TextBlock x:Name="TxtPowerCpu" Text="0.0 W" Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                                <TextBlock Text="处理器 (CPU)" Style="{StaticResource LabelTextStyle}"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelPowerGpu" HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtPowerGpu" Text="0.0 W" Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                                <TextBlock Text="显卡 (GPU)" Style="{StaticResource LabelTextStyle}"/>
+                            </StackPanel>
+                            <StackPanel x:Name="PanelPowerOffset" HorizontalAlignment="Right">
+                                <TextBlock x:Name="TxtPowerOffset" Text="50.0 W" Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="Bold" FontFamily="Consolas" FontSize="12"/>
+                                <TextBlock Text="估计偏置" Style="{StaticResource LabelTextStyle}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <!-- Sparkline Chart -->
+                        <local:LightweightLineChart x:Name="ChartTotalPower" Grid.Row="2" MinValue="30" MaxValue="800" StrokeColor="{DynamicResource AccentColorValue}" Margin="0,4,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- DISK CARD -->
+                <Border x:Name="CardDisk" Style="{StaticResource CardBorderStyle}" Width="495" Height="Auto" MinHeight="90"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto" x:Name="RowDiskPartitions"/>
+                            <RowDefinition Height="*" x:Name="RowDiskChart"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="硬盘状态 (Storage)" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtDiskTemp" Text="0 °C" Style="{StaticResource ValueTextStyle}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Dynamic Partitions List -->
+                        <ScrollViewer x:Name="ScrollDiskPartitions" Grid.Row="1" Margin="0,8,0,0" MaxHeight="45" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel x:Name="PanelDiskPartitions">
+                                <!-- Rows will be dynamically populated in code-behind -->
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- Chart -->
+                        <local:LightweightLineChart x:Name="ChartDiskTemp" Grid.Row="2" MinValue="10" MaxValue="90" StrokeColor="{DynamicResource AccentColorValue}" Margin="0,4,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- NETWORK CARD -->
+                <Border x:Name="CardNetwork" Style="{StaticResource CardBorderStyle}" Width="495" Height="200"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="网络流量" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtNetDownload" Text="0.0 KB/s" Style="{StaticResource LargeValueTextStyle}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <!-- Details Grid -->
+                        <StackPanel x:Name="PanelNetworkSpeed" Grid.Row="1" Margin="0,8,0,8">
+                            <UniformGrid Columns="2" Rows="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="下载:" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock x:Name="TxtNetDownloadSpeed" Text="0.0 KB/s" Style="{StaticResource ValueTextStyle}" Foreground="{DynamicResource AccentBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock Text="上传:" Style="{StaticResource LabelTextStyle}"/>
+                                    <TextBlock x:Name="TxtNetUpload" Text="0.0 KB/s" Style="{StaticResource ValueTextStyle}" Foreground="{DynamicResource AccentBrush}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Columns="2" Rows="1" Margin="0,4,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="30s最大:" Style="{StaticResource LabelTextStyle}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                    <TextBlock x:Name="TxtNetMaxDownload" Text="0.0 KB/s" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock Text="30s最大:" Style="{StaticResource LabelTextStyle}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                    <TextBlock x:Name="TxtNetMaxUpload" Text="0.0 KB/s" Style="{StaticResource ValueTextStyle}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </StackPanel>
+                        <!-- Chart -->
+                        <local:LightweightLineChart x:Name="ChartNetSpeed" Grid.Row="2" MinValue="0" MaxValue="10240" StrokeColor="{DynamicResource AccentColorValue}" Margin="0,4,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- SIMPSCHE DOWNLOADS CARD -->
+                <Border x:Name="CardSimpSche" Style="{StaticResource CardBorderStyle}" Width="495" Height="120"
+                        MouseLeftButtonDown="Card_MouseLeftButtonDown" MouseMove="Card_MouseMove" MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- Header -->
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" Margin="2,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="SimpSche 下载" Style="{StaticResource TitleTextStyle}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <!-- Content -->
+                        <Grid Grid.Row="1">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock x:Name="TxtSimpScheDownloads" Text="总下载量：--" TextAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                                <TextBlock x:Name="TxtSimpScheUpdates" Text="更新下载量：--" TextAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+            </Canvas>
+        </Grid>
+    </Border>
+</Window>

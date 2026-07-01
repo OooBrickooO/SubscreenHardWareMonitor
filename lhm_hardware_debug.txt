@@ -1,0 +1,354 @@
+﻿LHM Hardware & Sensors Log - 2026/6/22 0:08:28
+Hardware: Name='ASUS B650M-AYW WIFI', Type=Motherboard, ID=/motherboard
+  SubHardware: Name='Nuvoton NCT6799D', Type=SuperIO, ID=/lpc/nct6799d/0
+    Sensor: Name='Fan #1', Type=Control, Value=78.039215
+    Sensor: Name='Fan #2', Type=Control, Value=81.960785
+    Sensor: Name='Fan #3', Type=Control, Value=67.84314
+    Sensor: Name='Fan #4', Type=Control, Value=60
+    Sensor: Name='Fan #5', Type=Control, Value=60
+    Sensor: Name='Fan #6', Type=Control, Value=100
+    Sensor: Name='Fan #7', Type=Control, Value=100
+    Sensor: Name='Vcore', Type=Voltage, Value=1.368
+    Sensor: Name='Voltage #2', Type=Voltage, Value=0.984
+    Sensor: Name='AVCC', Type=Voltage, Value=3.3760002
+    Sensor: Name='+3.3V', Type=Voltage, Value=3.3120003
+    Sensor: Name='Voltage #5', Type=Voltage, Value=1.008
+    Sensor: Name='Voltage #6', Type=Voltage, Value=1.0320001
+    Sensor: Name='Voltage #7', Type=Voltage, Value=0.99200004
+    Sensor: Name='+3V Standby', Type=Voltage, Value=3.3760002
+    Sensor: Name='CMOS Battery', Type=Voltage, Value=3.3120003
+    Sensor: Name='CPU Termination', Type=Voltage, Value=1.6560001
+    Sensor: Name='Voltage #11', Type=Voltage, Value=0.72
+    Sensor: Name='Voltage #12', Type=Voltage, Value=0.568
+    Sensor: Name='Voltage #13', Type=Voltage, Value=1.0320001
+    Sensor: Name='Voltage #14', Type=Voltage, Value=0.99200004
+    Sensor: Name='Voltage #15', Type=Voltage, Value=1.016
+    Sensor: Name='Temperature #1', Type=Temperature, Value=40.5
+    Sensor: Name='Temperature #2', Type=Temperature, Value=31
+    Sensor: Name='Temperature #3', Type=Temperature, Value=26.5
+    Sensor: Name='Temperature #4', Type=Temperature, Value=3
+    Sensor: Name='Temperature #5', Type=Temperature, Value=18
+    Sensor: Name='Temperature #6', Type=Temperature, Value=25
+    Sensor: Name='Fan #1', Type=Fan, Value=1953.6903
+    Sensor: Name='Fan #2', Type=Fan, Value=1580.7963
+    Sensor: Name='Fan #3', Type=Fan, Value=1330.0493
+    Sensor: Name='Fan #4', Type=Fan, Value=0
+    Sensor: Name='Fan #5', Type=Fan, Value=0
+    Sensor: Name='Fan #6', Type=Fan, Value=0
+    Sensor: Name='Fan #7', Type=Fan, Value=0
+Hardware: Name='AMD Ryzen 5 9600X', Type=Cpu, ID=/amdcpu/0
+  Sensor: Name='CPU Core #1', Type=Load, Value=9.26
+  Sensor: Name='CPU Core #2', Type=Load, Value=14.81
+  Sensor: Name='CPU Core #3', Type=Load, Value=5.56
+  Sensor: Name='CPU Core #4', Type=Load, Value=16.67
+  Sensor: Name='CPU Core #5', Type=Load, Value=16.67
+  Sensor: Name='CPU Core #6', Type=Load, Value=50
+  Sensor: Name='CPU Core #7', Type=Load, Value=0
+  Sensor: Name='CPU Core #8', Type=Load, Value=0
+  Sensor: Name='CPU Core #9', Type=Load, Value=1.85
+  Sensor: Name='CPU Core #10', Type=Load, Value=0
+  Sensor: Name='CPU Core #11', Type=Load, Value=3.7
+  Sensor: Name='CPU Core #12', Type=Load, Value=7.41
+  Sensor: Name='CPU Total', Type=Load, Value=10.49
+  Sensor: Name='CPU Core Max', Type=Load, Value=50
+  Sensor: Name='Package', Type=Power, Value=55.73504
+  Sensor: Name='Cores (Average)', Type=Clock, Value=5475
+  Sensor: Name='Cores (Average Effective)', Type=Clock, Value=598
+  Sensor: Name='Core #1', Type=Clock, Value=5475
+  Sensor: Name='Core #1 (Effective)', Type=Clock, Value=672.5
+  Sensor: Name='Core #1', Type=Factor, Value=54.852802
+  Sensor: Name='Core #1 (SMU)', Type=Power, Value=3.3121352
+  Sensor: Name='Core #1 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core #2', Type=Clock, Value=5475
+  Sensor: Name='Core #2 (Effective)', Type=Clock, Value=666
+  Sensor: Name='Core #2', Type=Factor, Value=54.852802
+  Sensor: Name='Core #2 (SMU)', Type=Power, Value=3.3661606
+  Sensor: Name='Core #2 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core #3', Type=Clock, Value=5475
+  Sensor: Name='Core #3 (Effective)', Type=Clock, Value=1410
+  Sensor: Name='Core #3', Type=Factor, Value=54.852802
+  Sensor: Name='Core #3 (SMU)', Type=Power, Value=5.6824074
+  Sensor: Name='Core #3 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core #4', Type=Clock, Value=5475
+  Sensor: Name='Core #4 (Effective)', Type=Clock, Value=171
+  Sensor: Name='Core #4', Type=Factor, Value=54.852802
+  Sensor: Name='Core #4 (SMU)', Type=Power, Value=2.1617935
+  Sensor: Name='Core #4 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core #5', Type=Clock, Value=5475
+  Sensor: Name='Core #5 (Effective)', Type=Clock, Value=313
+  Sensor: Name='Core #5', Type=Factor, Value=54.852802
+  Sensor: Name='Core #5 (SMU)', Type=Power, Value=2.6767745
+  Sensor: Name='Core #5 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core #6', Type=Clock, Value=5475
+  Sensor: Name='Core #6 (Effective)', Type=Clock, Value=355.5
+  Sensor: Name='Core #6', Type=Factor, Value=54.852802
+  Sensor: Name='Core #6 (SMU)', Type=Power, Value=2.6907327
+  Sensor: Name='Core #6 VID', Type=Voltage, Value=0.16875
+  Sensor: Name='Core (Tctl/Tdie)', Type=Temperature, Value=64.37501
+  Sensor: Name='CCD1 (Tdie)', Type=Temperature, Value=58.375004
+  Sensor: Name='Bus Speed', Type=Clock, Value=99.812584
+Hardware: Name='Virtual Memory', Type=Memory, ID=/vram
+  Sensor: Name='Memory Used', Type=Data, Value=20.87661
+  Sensor: Name='Memory Available', Type=Data, Value=32.863365
+  Sensor: Name='Memory', Type=Load, Value=38.84745
+Hardware: Name='Total Memory', Type=Memory, ID=/ram
+  Sensor: Name='Memory Used', Type=Data, Value=12.607845
+  Sensor: Name='Memory Available', Type=Data, Value=19.054714
+  Sensor: Name='Memory', Type=Load, Value=39.819412
+Hardware: Name='ShenZhen ChaoYing ZhiNeng Technology - KBDG56016H08C (#0)', Type=Memory, ID=/memory/dimm/0
+  Sensor: Name='DIMM #0', Type=Temperature, Value=38
+  Sensor: Name='Temperature Sensor Resolution', Type=Temperature, Value=0.25
+  Sensor: Name='Thermal Sensor Low Limit', Type=Temperature, Value=0
+  Sensor: Name='Thermal Sensor High Limit', Type=Temperature, Value=55
+  Sensor: Name='Thermal Sensor Critical Low Limit', Type=Temperature, Value=0
+  Sensor: Name='Thermal Sensor Critical High Limit', Type=Temperature, Value=85
+  Sensor: Name='tCKAVGmin (Minimum Cycle Time)', Type=Timing, Value=0.357
+  Sensor: Name='tCKAVGmax (Maximum Cycle Time)', Type=Timing, Value=1.01
+  Sensor: Name='tAA (CAS Latency Time)', Type=Timing, Value=16
+  Sensor: Name='tRCD (RAS to CAS Delay Time)', Type=Timing, Value=16
+  Sensor: Name='tRP (Row Precharge Delay Time)', Type=Timing, Value=16
+  Sensor: Name='tRAS (Active to Precharge Delay Time)', Type=Timing, Value=32
+  Sensor: Name='tRC (Active to Active/Refresh Delay Time)', Type=Timing, Value=48
+  Sensor: Name='tWR (Write Recovery Time)', Type=Timing, Value=30
+  Sensor: Name='tRFC1 (Normal Refresh Recovery Time)', Type=Timing, Value=295
+  Sensor: Name='tRFC2 (Fine Granularity Refresh Recovery Time)', Type=Timing, Value=160
+  Sensor: Name='tRFCsb (Same Bank Refresh Recovery Time)', Type=Timing, Value=130
+  Sensor: Name='tRFC1_dlr (Normal Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='tRFC2_dlr (Fine Granularity Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='tRFCsb_dlr (Same Bank Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='Capacity', Type=Data, Value=16
+Hardware: Name='ShenZhen ChaoYing ZhiNeng Technology - KBDG56016H08C (#2)', Type=Memory, ID=/memory/dimm/2
+  Sensor: Name='DIMM #2', Type=Temperature, Value=38.5
+  Sensor: Name='Temperature Sensor Resolution', Type=Temperature, Value=0.25
+  Sensor: Name='Thermal Sensor Low Limit', Type=Temperature, Value=0
+  Sensor: Name='Thermal Sensor High Limit', Type=Temperature, Value=55
+  Sensor: Name='Thermal Sensor Critical Low Limit', Type=Temperature, Value=0
+  Sensor: Name='Thermal Sensor Critical High Limit', Type=Temperature, Value=85
+  Sensor: Name='tCKAVGmin (Minimum Cycle Time)', Type=Timing, Value=0.357
+  Sensor: Name='tCKAVGmax (Maximum Cycle Time)', Type=Timing, Value=1.01
+  Sensor: Name='tAA (CAS Latency Time)', Type=Timing, Value=16
+  Sensor: Name='tRCD (RAS to CAS Delay Time)', Type=Timing, Value=16
+  Sensor: Name='tRP (Row Precharge Delay Time)', Type=Timing, Value=16
+  Sensor: Name='tRAS (Active to Precharge Delay Time)', Type=Timing, Value=32
+  Sensor: Name='tRC (Active to Active/Refresh Delay Time)', Type=Timing, Value=48
+  Sensor: Name='tWR (Write Recovery Time)', Type=Timing, Value=30
+  Sensor: Name='tRFC1 (Normal Refresh Recovery Time)', Type=Timing, Value=295
+  Sensor: Name='tRFC2 (Fine Granularity Refresh Recovery Time)', Type=Timing, Value=160
+  Sensor: Name='tRFCsb (Same Bank Refresh Recovery Time)', Type=Timing, Value=130
+  Sensor: Name='tRFC1_dlr (Normal Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='tRFC2_dlr (Fine Granularity Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='tRFCsb_dlr (Same Bank Refresh Recovery Time 3DS)', Type=Timing, Value=0
+  Sensor: Name='Capacity', Type=Data, Value=16
+Hardware: Name='NVIDIA GeForce RTX 5070 Ti', Type=GpuNvidia, ID=/gpu-nvidia/0
+  Sensor: Name='GPU Core', Type=Temperature, Value=32.390625
+  Sensor: Name='GPU Core', Type=Clock, Value=2625
+  Sensor: Name='GPU Memory', Type=Clock, Value=17001
+  Sensor: Name='GPU Fan 1', Type=Fan, Value=1570
+  Sensor: Name='GPU Fan 2', Type=Fan, Value=1561
+  Sensor: Name='GPU Fan 1', Type=Control, Value=43
+  Sensor: Name='GPU Fan 2', Type=Control, Value=43
+  Sensor: Name='GPU Core', Type=Load, Value=1
+  Sensor: Name='GPU Memory Controller', Type=Load, Value=0
+  Sensor: Name='GPU Video Engine', Type=Load, Value=0
+  Sensor: Name='GPU Bus', Type=Load, Value=15
+  Sensor: Name='GPU Power', Type=Load, Value=15.603
+  Sensor: Name='GPU Board Power', Type=Load, Value=15.324
+  Sensor: Name='GPU Core Voltage', Type=Voltage, Value=0.875
+  Sensor: Name='D3D Dedicated Memory Used', Type=SmallData, Value=2693.1367
+  Sensor: Name='D3D Shared Memory Used', Type=SmallData, Value=145.48828
+  Sensor: Name='D3D 3D', Type=Load, Value=0.8840223
+  Sensor: Name='D3D Video Decode', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0.012698075
+  Sensor: Name='D3D Security', Type=Load, Value=0
+  Sensor: Name='D3D Video Encode', Type=Load, Value=0
+  Sensor: Name='D3D Video Encode', Type=Load, Value=0
+  Sensor: Name='D3D Optical Flow Accelerator 0', Type=Load, Value=0
+  Sensor: Name='D3D JPEG Decode 1', Type=Load, Value=0
+  Sensor: Name='D3D VR', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0
+  Sensor: Name='D3D Copy', Type=Load, Value=0
+  Sensor: Name='GPU Memory Junction', Type=Temperature, Value=40
+  Sensor: Name='GPU Memory Total', Type=SmallData, Value=16303
+  Sensor: Name='GPU Memory Free', Type=SmallData, Value=13318
+  Sensor: Name='GPU Memory Used', Type=SmallData, Value=2984
+  Sensor: Name='GPU Memory', Type=Load, Value=18.303427
+  Sensor: Name='GPU Package', Type=Power, Value=46.356
+  Sensor: Name='GPU PCIe Rx', Type=Throughput, Value=21827584
+  Sensor: Name='GPU PCIe Tx', Type=Throughput, Value=4059136
+Hardware: Name='Colorful CN600 1TB PLUS', Type=Storage, ID=/nvme/2
+  Sensor: Name='Composite Temperature', Type=Temperature, Value=44
+  Sensor: Name='Warning Temperature', Type=Temperature, Value=99
+  Sensor: Name='Critical Temperature', Type=Temperature, Value=109
+  Sensor: Name='Life', Type=Level, Value=100
+  Sensor: Name='Data Read', Type=Data, Value=21151
+  Sensor: Name='Data Written', Type=Data, Value=8084
+  Sensor: Name='Power On Count', Type=Factor, Value=408
+  Sensor: Name='Power On Hours', Type=Factor, Value=971
+  Sensor: Name='Used Space', Type=Load, Value=60.56421
+  Sensor: Name='Free Space', Type=Data, Value=403.90515
+  Sensor: Name='Total Space', Type=Data, Value=1024.2096
+  Sensor: Name='Read Activity', Type=Load, Value=5.0342667E-05
+  Sensor: Name='Write Activity', Type=Load, Value=1.8514589E-06
+  Sensor: Name='Total Activity', Type=Load, Value=99.99965
+  Sensor: Name='Read Rate', Type=Throughput, Value=
+  Sensor: Name='Write Rate', Type=Throughput, Value=
+  Sensor: Name='Available Spare', Type=Level, Value=100
+  Sensor: Name='Available Spare Threshold', Type=Level, Value=32
+  Sensor: Name='Percentage Used', Type=Level, Value=0
+Hardware: Name='ZHITAI TiPlus7100 1TB', Type=Storage, ID=/nvme/1
+  Sensor: Name='Composite Temperature', Type=Temperature, Value=48
+  Sensor: Name='Temperature #1', Type=Temperature, Value=47.850006
+  Sensor: Name='Temperature #2', Type=Temperature, Value=32.850006
+  Sensor: Name='Warning Temperature', Type=Temperature, Value=89
+  Sensor: Name='Critical Temperature', Type=Temperature, Value=94
+  Sensor: Name='Life', Type=Level, Value=92
+  Sensor: Name='Data Read', Type=Data, Value=34711
+  Sensor: Name='Data Written', Type=Data, Value=68956
+  Sensor: Name='Power On Count', Type=Factor, Value=431
+  Sensor: Name='Power On Hours', Type=Factor, Value=4892
+  Sensor: Name='Used Space', Type=Load, Value=54.93735
+  Sensor: Name='Free Space', Type=Data, Value=461.53592
+  Sensor: Name='Total Space', Type=Data, Value=1024.2096
+  Sensor: Name='Read Activity', Type=Load, Value=5.110992E-06
+  Sensor: Name='Write Activity', Type=Load, Value=7.379953E-07
+  Sensor: Name='Total Activity', Type=Load, Value=99.99964
+  Sensor: Name='Read Rate', Type=Throughput, Value=
+  Sensor: Name='Write Rate', Type=Throughput, Value=
+  Sensor: Name='Available Spare', Type=Level, Value=100
+  Sensor: Name='Available Spare Threshold', Type=Level, Value=1
+  Sensor: Name='Percentage Used', Type=Level, Value=8
+Hardware: Name='SAMSUNG HD103SI ', Type=Storage, ID=/hdd/0
+  Sensor: Name='Temperature', Type=Temperature, Value=34
+  Sensor: Name='Power On Count', Type=Factor, Value=195
+  Sensor: Name='Power On Hours', Type=Factor, Value=7504
+  Sensor: Name='Used Space', Type=Load, Value=18.950546
+  Sensor: Name='Free Space', Type=Data, Value=810.6605
+  Sensor: Name='Total Space', Type=Data, Value=1000.2049
+  Sensor: Name='Read Activity', Type=Load, Value=2.8178683E-05
+  Sensor: Name='Write Activity', Type=Load, Value=2.9500528E-05
+  Sensor: Name='Total Activity', Type=Load, Value=99.99967
+  Sensor: Name='Read Rate', Type=Throughput, Value=
+  Sensor: Name='Write Rate', Type=Throughput, Value=
+Hardware: Name='本地连接', Type=Network, ID=/nic/%7B36C3B9C2-D2DD-488E-8A41-66862CA4CF1D%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=NaN
+Hardware: Name='本地连接* 5', Type=Network, ID=/nic/%7BC034A1B5-320F-412E-80A4-B7202F0DD63D%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 6', Type=Network, ID=/nic/%7B07FDEA20-209D-4E0B-8713-784CBAF66E5C%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 6-QoS Packet Scheduler-0000', Type=Network, ID=/nic/%7B1D99D02E-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 6-WFP Native MAC Layer LightWeight Filter-0000', Type=Network, ID=/nic/%7B1D99D02D-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 7', Type=Network, ID=/nic/%7B14642A41-AF20-4727-AD9D-F6BAE76ADC09%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 7-QoS Packet Scheduler-0000', Type=Network, ID=/nic/%7B1D99D030-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 7-WFP Native MAC Layer LightWeight Filter-0000', Type=Network, ID=/nic/%7B1D99D02F-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 8', Type=Network, ID=/nic/%7B48809D40-1825-4672-8C50-0BACA2F8DCF8%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 8-QoS Packet Scheduler-0000', Type=Network, ID=/nic/%7B1D99D032-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='本地连接* 8-WFP Native MAC Layer LightWeight Filter-0000', Type=Network, ID=/nic/%7B1D99D031-6D1A-11F1-B027-A0AD9FC39588%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网', Type=Network, ID=/nic/%7BEEA7A9CD-5D73-41AE-8399-701A8B1F2E75%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=5.907543
+  Sensor: Name='Data Downloaded', Type=Data, Value=11.24214
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网 2', Type=Network, ID=/nic/%7BC01858AE-1F11-4522-B057-0052745DED68%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=NaN
+Hardware: Name='以太网-Huorong NDIS Filter Driver-0000', Type=Network, ID=/nic/%7BCFF95A20-3D0D-11F1-AFDE-F0C4132D4BF5%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=5.907543
+  Sensor: Name='Data Downloaded', Type=Data, Value=11.24214
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网-QoS Packet Scheduler-0000', Type=Network, ID=/nic/%7B1D99CA2D-6D1A-11F1-B027-806E6F6E6963%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=5.907543
+  Sensor: Name='Data Downloaded', Type=Data, Value=11.24214
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网-WFP 802.3 MAC Layer LightWeight Filter-0000', Type=Network, ID=/nic/%7B1D99CA2E-6D1A-11F1-B027-806E6F6E6963%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=5.907543
+  Sensor: Name='Data Downloaded', Type=Data, Value=11.24214
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网-WFP Native MAC Layer LightWeight Filter-0000', Type=Network, ID=/nic/%7B1D99CA2C-6D1A-11F1-B027-806E6F6E6963%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=5.907543
+  Sensor: Name='Data Downloaded', Type=Data, Value=11.24214
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0
+Hardware: Name='以太网(内核调试器)', Type=Network, ID=/nic/%7BADCADADA-562C-4028-AE4A-B7E9F7A469B7%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=NaN
+Hardware: Name='astral', Type=Network, ID=/nic/%7B42030017-938A-491D-9F01-A298DBC1F6DE%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0
+  Sensor: Name='Data Downloaded', Type=Data, Value=0
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=NaN
+Hardware: Name='Meta', Type=Network, ID=/nic/%7B0AFD3ED9-02C8-0811-124D-1682118B6574%7D
+  Sensor: Name='Data Uploaded', Type=Data, Value=0.547132
+  Sensor: Name='Data Downloaded', Type=Data, Value=0.75652075
+  Sensor: Name='Upload Speed', Type=Throughput, Value=0
+  Sensor: Name='Download Speed', Type=Throughput, Value=0
+  Sensor: Name='Network Utilization', Type=Load, Value=0

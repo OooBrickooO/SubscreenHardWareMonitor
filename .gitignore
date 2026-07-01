@@ -1,0 +1,11 @@
+# Filter required by user
+release/
+.idea/
+*.zip
+
+# Standard .NET build filters
+bin/
+obj/
+.vs/
+*.user
+*.suo
